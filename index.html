@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的日常工具 3.0</title>
+    <meta name="description" content="一个可永久访问的本地日常工具页面，包含古诗、祝福、贺卡和日记功能。">
+    <style>
+        body { font-family: "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #f5e8ff, #e0f7fa); margin:0; padding:20px; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        header { background: #6a1b9a; color: white; padding: 20px; text-align: center; }
+        .section { padding: 20px; border-bottom: 1px solid #eee; }
+        button { background: #9c27b0; color: white; border: none; padding: 12px 20px; border-radius: 30px; margin: 5px; cursor: pointer; }
+        button:hover { background: #7b1fa2; }
+        .poem { font-size: 18px; text-align: center; font-style: italic; margin: 15px 0; }
+        .card { border: 3px dashed #ddd; padding: 20px; text-align: center; min-height: 300px; background: #fff9f0; border-radius: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>✦ 我的日常工具 3.0</h1>
+        <p>2026年5月 · 永久本地版</p>
+    </header>
+
+    <div class="section">
+        <h2>📖 今日古诗</h2>
+        <div class="poem" id="poem">床前明月光，<br>疑是地上霜。<br>举头望明月，<br>低头思故乡。</div>
+        <p style="text-align:center">—— 李白《静夜思》</p>
+        <button onclick="alert('朗读功能需要网络，离线版暂不支持')">🔊 朗读</button>
+    </div>
+
+    <div class="section">
+        <h2>💫 今日心情祝福</h2>
+        <p>选择心情：</p>
+        <div style="font-size:28px">😊 💪 🌈 😌 🔥 🌸 ☀️ 🦋 🌟</div>
+        <button onclick="generateBlessing()">✨ 生成今日祝福</button>
+        <p id="blessing" style="margin-top:15px; font-size:18px; min-height:60px;"></p>
+    </div>
+
+    <div class="section">
+        <h2>🎊 贺卡生成</h2>
+        <input type="file" id="imageUpload" accept="image/*">
+        <button onclick="generateCard()">✍️ 生成贺卡</button>
+        <div class="card" id="cardPreview">
+            <h3>新年快乐</h3>
+            <p>致：亲爱的朋友</p>
+            <p id="cardText">祝福语会显示在这里...</p>
+            <p>来自：你的朋友</p>
+        </div>
+        <button onclick="downloadCard()">📥 下载贺卡</button>
+    </div>
+
+    <div class="section">
+        <h2>📓 今日日记</h2>
+        <textarea id="diary" rows="6" style="width:100%; border-radius:10px; padding:10px;" placeholder="今天过得怎么样？写点什么吧..."></textarea>
+        <button onclick="saveDiary()">💾 保存日记</button>
+        <button onclick="clearDiary()">清空</button>
+    </div>
+</div>
+
+<script>
+function generateBlessing() {
+    const blessings = ["愿你今天充满能量，一切顺利！", "保持微笑，你值得世界上最好的！", "今天也是值得被温柔对待的一天哦~", "加油！你已经很棒了！"];
+    document.getElementById("blessing").innerHTML = blessings[Math.floor(Math.random()*blessings.length)];
+}
+
+function generateCard() {
+    const text = prompt("请输入祝福语：", "祝你每天都开心快乐！");
+    if(text) document.getElementById("cardText").innerHTML = text;
+}
+
+function downloadCard() {
+    alert("离线版下载功能简化：请长按上方贺卡区域 → 保存图片");
+}
+
+function saveDiary() {
+    const content = document.getElementById("diary").value;
+    if(content) {
+        localStorage.setItem("myDiary", content);
+        alert("✅ 日记已保存！下次打开还在。");
+    }
+}
+
+function clearDiary() {
+    if(confirm("确定清空日记吗？")) {
+        document.getElementById("diary").value = "";
+    }
+}
+
+window.onload = () => {
+    const saved = localStorage.getItem("myDiary");
+    if(saved) document.getElementById("diary").value = saved;
+};
+</script>
+</body>
+</html>
